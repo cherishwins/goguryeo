@@ -21,14 +21,14 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F3EFE6">
 <link rel="canonical" href="https://han-minjok.org/">
-<link rel="preload" href="/hm-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/hm-serif-2.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://han-minjok.org/#author","name":"Jesse James","url":"https://www.linkedin.com/in/jessecares"},{"@type":"WebSite","@id":"https://han-minjok.org/#website","name":"한민족 조선민족","url":"https://han-minjok.org/","inLanguage":["ko","en"],"license":"https://creativecommons.org/licenses/by/4.0/","author":{"@id":"https://han-minjok.org/#author"}},{"@type":"WebPage","@id":"https://han-minjok.org/#page","url":"https://han-minjok.org/","name":"한민족 조선민족 | 이름은 둘, 사람은 하나","description":"남에서는 한민족, 북에서는 조선민족. 부르는 이름은 둘이어도 사람들은 하나다. Two names for one people.","inLanguage":"ko","isPartOf":{"@id":"https://han-minjok.org/#website"},"author":{"@id":"https://han-minjok.org/#author"},"copyrightHolder":{"@id":"https://han-minjok.org/#author"},"license":"https://creativecommons.org/licenses/by/4.0/","creditText":"한민족 조선민족, han-minjok.org","isAccessibleForFree":true,"datePublished":"2026-09-11","dateModified":"2026-09-11","primaryImageOfPage":{"@type":"ImageObject","url":"https://han-minjok.org/og.png","width":1200,"height":630},"about":[{"@type":"Thing","name":"한민족 조선민족, the Korean people under both names"},{"@type":"Thing","name":"한글 조선글, the Korean alphabet and the 천지인 strokes"},{"@type":"Thing","name":"백두대간, the Baekdudaegan mountain spine"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://han-minjok.org/#author","name":"Jesse James","url":"https://www.linkedin.com/in/jessecares"},{"@type":"WebSite","@id":"https://han-minjok.org/#website","name":"한민족 조선민족","url":"https://han-minjok.org/","inLanguage":["ko","en"],"license":"https://creativecommons.org/licenses/by/4.0/","author":{"@id":"https://han-minjok.org/#author"}},{"@type":"WebPage","@id":"https://han-minjok.org/#page","url":"https://han-minjok.org/","name":"한민족 조선민족 | 이름은 둘, 사람은 하나","description":"남에서는 한민족, 북에서는 조선민족. 부르는 이름은 둘이어도 사람들은 하나다. Two names for one people.","inLanguage":"ko","isPartOf":{"@id":"https://han-minjok.org/#website"},"author":{"@id":"https://han-minjok.org/#author"},"copyrightHolder":{"@id":"https://han-minjok.org/#author"},"license":"https://creativecommons.org/licenses/by/4.0/","creditText":"한민족 조선민족, han-minjok.org","isAccessibleForFree":true,"datePublished":"2026-09-11","dateModified":"2026-12-24","primaryImageOfPage":{"@type":"ImageObject","url":"https://han-minjok.org/og.png","width":1200,"height":630},"about":[{"@type":"Thing","name":"한민족 조선민족, the Korean people under both names"},{"@type":"Thing","name":"한글 조선글, the Korean alphabet and the 천지인 strokes"},{"@type":"Thing","name":"백두대간, the Baekdudaegan mountain spine"}]}]}</script>
 <style>
-@font-face{font-family:"HM Serif";src:url(/hm-serif.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"HM Serif";src:url(/hm-serif-2.woff2) format("woff2");font-weight:600;font-display:swap}
 :root{
   /* 오방색: the five traditional colours */
   --baek:#F3EFE6;  /* 백 white: hanji ground */
@@ -149,6 +149,9 @@ li:last-child{border-bottom:0}
 .together .line{height:5px;position:relative}
 .together .shared{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--hwang);color:var(--heuk);font:600 .85rem/1 var(--ss);padding:.45rem .6rem;border-radius:2px}
 .obang{margin-top:1.8rem;padding:1rem 1.1rem;border-left:5px solid var(--hwang);background:rgba(214,161,43,.1);font-size:.95rem}
+/* the pair not yet joined: same row, but its line is only sketched in */
+.next{margin-top:2.6rem}
+.next .line{height:0;background:none;border-top:3px dashed #a89f8e}
 
 /* ── Close ── */
 .close{padding-bottom:0}
@@ -166,12 +169,25 @@ footer .seal{position:static}
 /* Ink settles block by block, never a whole section at once: an animated
    element must be shorter than the screen, or the reader is inside it and
    reading while it is still fading in. Direct children only, so a list item
-   and its paragraphs never fade on top of each other. */
-@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
-  .reveal>h2,.reveal>p,.reveal>.txt>p,.reveal>ol>li,.reveal>.combos,.reveal>.obang,.reveal .strokes figure{
+   and its paragraphs never fade on top of each other. Screen only: paper has no
+   scroll position, so in print the fade would never run and the text would
+   stay invisible. */
+@media screen and (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+  .reveal>h2,.reveal>p,.reveal>.txt>p,.reveal>ol>li,.reveal>.combos,.reveal>.obang,.reveal>.next,.reveal .strokes figure{
     animation:bleed linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
   @keyframes bleed{from{opacity:0;transform:translateY(12px)}}
 }}
+
+@media print{
+  .thread{display:none}
+  body{background-image:none}
+  section{padding:2rem 0}
+  li,figure,.obang,.next{break-inside:avoid}
+  h2,h2+.en{break-after:avoid}
+  .close .art{width:62%;margin:1rem auto 0}
+  footer{padding:1rem var(--gut) 0}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 
 @media (min-width:48rem){
   .art{max-width:min(100%,108vh);margin-inline:auto}
@@ -285,6 +301,11 @@ footer .seal{position:static}
       <p>다섯 줄의 빛깔은 오방색이다. 가운데를 뜻하는 노랑은 함께 올린 씨름에 두었다.</p>
       <p class="en" lang="en">The five colours are obangsaek, the traditional colours of the five directions. Yellow, the colour of the centre, belongs to the one heritage listed together.</p>
     </div>
+    <div class="next">
+      <div class="pair"><span class="name sf">태권도</span><span class="line" aria-hidden="true"></span><span class="name sf">태권도</span></div>
+      <p>이것도 이름이 같다. 2026년 유네스코는 북쪽의 태권도를 올렸고, 남쪽은 남쪽대로 신청해 두었다. 씨름처럼 함께 올릴 자리는 아직 비어 있다.</p>
+      <p class="en" lang="en">The same name again. In 2026 UNESCO listed the North’s Taekwon-Do, and the South has put in an application of its own. The place for one listed together, as ssireum was, is still open.</p>
+    </div>
   </div>
 </section>
 
@@ -315,7 +336,8 @@ footer .seal{position:static}
     <span lang="en">Made by <a href="https://www.linkedin.com/in/jessecares" rel="author">Jesse James</a></span>
     <span class="sf gang" lang="ko">주체강</span>
   </div>
-  <span class="seal" lang="ko" aria-hidden="true">한민족</span>
+  <!-- the page opens under one name and closes under the other -->
+  <span class="seal" lang="ko" aria-hidden="true">조선민족</span>
 </footer>
 </body>
 </html>

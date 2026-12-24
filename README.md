@@ -12,7 +12,7 @@ the analytics tag.
 | --- | --- |
 | `index.html` | The whole site: markup, CSS, inline SVG ridgeline and glyph diagrams |
 | `404.html` | Matching not-found page. Vercel serves it for unmatched paths with no config |
-| `hm-serif.woff2` | Noto Serif KR SemiBold, subset to the glyphs used in serif elements |
+| `hm-serif-2.woff2` | Noto Serif KR SemiBold, subset to the glyphs used in serif elements |
 | `og.png` | 1200×630 link-preview card |
 | `favicon.svg` | The 천지인 mark, with a dark-scheme swap |
 | `favicon.ico`, `apple-touch-icon.png` | Legacy and iOS home-screen icons |
@@ -26,6 +26,7 @@ the analytics tag.
 | `vercel.json` | Security headers and Cache-Control |
 | `.github/social-preview.png` | 1280×640 GitHub repo card, uploaded by hand, see below |
 | `.github/social-preview.html` | Generator for that card, so it can be remade |
+| `.github/og.html` | Generator for `og.png`: serve the repository and screenshot it at exactly 1200×630 |
 | `.vercelignore` | Keeps `.github/` out of the deployment |
 
 ## Local preview
@@ -35,7 +36,7 @@ python3 -m http.server 8000
 ```
 
 Open http://localhost:8000. Use a server rather than opening the file directly:
-assets are referenced by absolute root paths (`/hm-serif.woff2`), which do not
+assets are referenced by absolute root paths (`/hm-serif-2.woff2`), which do not
 resolve over `file://`.
 
 ## Deploy
@@ -141,6 +142,20 @@ consent banner is required for it. It is the only third-party request the page
 makes and the only JavaScript on it, and it reverts in one commit if you would
 rather the page stayed inert. See the CSP note above if you remove it.
 
+## Two details worth keeping
+
+- **The seals differ on purpose.** The one at the top reads 한민족 and the one in
+  the footer reads 조선민족, so the page opens under one name and closes under
+  the other. Neither side's name is the only one stamped on it.
+- **The 태권도 row sits outside the list of five.** The five rows carry the five
+  colours, and yellow belongs to the one joint listing. The sixth pair has a
+  dashed line because it is not joined: UNESCO listed the North's Taekwon-Do in
+  2026 and the South has applied separately. If the two are ever listed
+  together, or the South's is listed, update that row and `llms.txt`.
+
+The scroll fade is limited to `@media screen`. Without that, printing or saving
+as PDF leaves the text invisible.
+
 ## Footer signature slot
 
 The footer has a commented `<img>` ready for the rose mark, beside
@@ -155,7 +170,7 @@ the file in and uncommenting one line is the whole job.
 
 ## Changing serif Korean text
 
-`hm-serif.woff2` contains only the glyphs used inside serif elements (`h1`,
+`hm-serif-2.woff2` contains only the glyphs used inside serif elements (`h1`,
 `h2`, `.sf`, `.seal`, `.coda`, `figcaption`). Adding a Korean character to any
 of those without regenerating the subset makes it fall back to a different
 serif, silently, on the one character. Regenerate from Noto Serif KR SemiBold
@@ -163,11 +178,15 @@ serif, silently, on the one character. Regenerate from Noto Serif KR SemiBold
 
 ```sh
 pyftsubset NotoSerifKR-SemiBold.otf --text-file=chars.txt --flavor=woff2 \
-  --layout-features='*' --output-file=hm-serif.woff2
+  --layout-features='*' --output-file=hm-serif-2.woff2
 ```
 
-`chars.txt` must list every character used in serif elements, plus digits and
-basic punctuation.
+`chars.txt` must list every character used in serif elements, plus digits,
+basic punctuation and the letters of "Two names, one people" for `og.png`.
+
+**Give the regenerated file a new name** (`hm-serif-3.woff2` next) and update
+every reference. The font is cached as immutable for a year, so returning
+visitors would never fetch a changed file under the old name.
 
 The 404 heading (`길을 잃었다`) contains three glyphs the subset does not carry,
 so that page sets its heading in a system myeongjo on purpose rather than
@@ -182,7 +201,7 @@ Three licences, one per kind of material, all spelled out in `LICENSE`:
   translate, adapt and republish, including commercially, as long as they credit
   the source. A link to `https://han-minjok.org/` is sufficient attribution.
 - **Code** (markup, stylesheets, configuration): **MIT**.
-- **Font** (`hm-serif.woff2`, a subset of Noto Serif KR SemiBold): **SIL OFL
+- **Font** (`hm-serif-2.woff2`, a subset of Noto Serif KR SemiBold): **SIL OFL
   1.1**, and it stays under the OFL regardless of the other two grants.
 
 The licence is declared in three places that have to agree: `LICENSE`, the
